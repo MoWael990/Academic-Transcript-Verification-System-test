@@ -1,7 +1,6 @@
 
 #pragma once
 #include "records.h"
-
 struct Node {
     int id;
     Student* record;       
