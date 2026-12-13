@@ -47,6 +47,7 @@ void displayQueue() {
              << " | Claimed GPA: " << c->claimedGPA << endl;
 }
 
+
 void clearQueue() {
     Request r;
     while (dequeue(r)) {}
