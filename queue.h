@@ -1,11 +1,11 @@
-// Queue: pending verification requests (FIFO)
+
 #pragma once
 #include <iostream>
 using namespace std;
 
 struct Request {
     int studentID;
-    double claimedGPA;      // GPA written on the submitted transcript
+    double claimedGPA; 
     Request* next;
 };
 
@@ -14,10 +14,8 @@ static Request* rear = nullptr;
 
 bool isQueueEmpty() { return front == nullptr; }
 
-// Look at the first request without removing it - O(1)
 Request* peekQueue() { return front; }
 
-// Add at the rear - O(1)
 void enqueue(int id, double claimedGPA) {
     Request* r = new Request{ id, claimedGPA, nullptr };
     if (rear == nullptr) {
@@ -28,7 +26,6 @@ void enqueue(int id, double claimedGPA) {
     }
 }
 
-// Remove from the front - O(1)
 bool dequeue(Request& out) {
     if (isQueueEmpty()) return false;
     Request* temp = front;

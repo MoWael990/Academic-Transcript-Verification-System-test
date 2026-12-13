@@ -1,11 +1,12 @@
-// Linked List: students, and a linked list of subjects inside each student
+
 #pragma once
 #include <string>
+#include <iostream>
 using namespace std;
 
 struct Subject {
     string name;
-    double grade;           // 0 - 100
+    double grade;       
     Subject* next;
 };
 
@@ -13,11 +14,11 @@ struct Student {
     int id;
     string name;
     string department;
-    Subject* subjects;      // head of this student's subjects
+    Subject* subjects;    
     Student* next;
 };
 
-Student* head = nullptr;    // first student
+Student* head = nullptr;
 
 Student* insertStudent(int id, string name, string dept);
 bool removeStudent(int id);
@@ -31,11 +32,6 @@ void printTranscript(Student* s);
 void displayStudents();
 void clearStudents();
 
-// ---------- Implementation ----------
-#include <iostream>
-
-
-// Insert at the end of the list - O(n)
 Student* insertStudent(int id, string name, string dept) {
     Student* newStudent = new Student{ id, name, dept, nullptr, nullptr };
     if (head == nullptr) {
@@ -57,7 +53,6 @@ static void freeSubjects(Student* s) {
     }
 }
 
-// Delete a student and his subjects - O(n)
 bool removeStudent(int id) {
     Student* current = head;
     Student* previous = nullptr;
@@ -75,7 +70,6 @@ bool removeStudent(int id) {
     return true;
 }
 
-// Linear search in the subjects list - O(m)
 Subject* findSubject(Student* s, string name) {
     Subject* current = s->subjects;
     while (current != nullptr && current->name != name)
@@ -121,7 +115,6 @@ static double gradeToPoints(double grade) {
     return 0.0;
 }
 
-// Average of grade points - O(m)
 double calculateGPA(Student* s) {
     double total = 0;
     int count = 0;

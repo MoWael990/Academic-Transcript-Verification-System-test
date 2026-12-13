@@ -1,4 +1,4 @@
-// Academic Transcript Verification System - CS212
+
 #include <iostream>
 #include <iomanip>
 #include <string>
@@ -13,7 +13,7 @@ using namespace std;
 
 Node* root = nullptr;
 
-// ---------- Input validation ----------
+
 void checkInputClosed() {
     if (cin.eof()) exit(0);
 }
@@ -57,7 +57,7 @@ string readText(string prompt) {
     }
 }
 
-// Ask for an ID and search the BST
+
 Student* askForStudent() {
     Student* s = searchNode(root, readID());
     if (s == nullptr) cout << "Student not found.\n";
@@ -68,7 +68,7 @@ void createStudent(int id, string name, string dept) {
     root = insertNode(root, insertStudent(id, name, dept));
 }
 
-// ---------- Menu operations ----------
+
 void addStudentMenu() {
     int id = readID();
     if (searchNode(root, id) != nullptr) {
@@ -131,7 +131,6 @@ void deleteSubjectMenu() {
     else cout << "Subject not found.\n";
 }
 
-// Insertion sort on an array of pointers (the list itself is not changed) - O(n^2)
 void rankingMenu() {
     int n = countStudents();
     if (n == 0) {
@@ -160,9 +159,8 @@ void rankingMenu() {
     delete[] arr;
 }
 
-// ---------- Scenario 1: detect a fake transcript ----------
 void submitRequestMenu() {
-    int id = readID();     // unknown IDs are allowed: they get rejected later
+    int id = readID();    
     enqueue(id, readNumber("GPA written on the transcript (0-4): ", 0, 4));
     cout << "Request added to the queue.\n";
 }
@@ -188,7 +186,6 @@ void processRequest() {
     printDecision(Decision{ r.studentID, r.claimedGPA, actual, verified, nullptr });
 }
 
-// ---------- Scenario 2: undo the last decision and review it again ----------
 void undoDecision() {
     Decision d;
     if (!isStackEmpty()) {

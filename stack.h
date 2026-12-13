@@ -1,4 +1,4 @@
-// Stack: recent verification decisions (LIFO)
+
 #pragma once
 #include <iostream>
 using namespace std;
@@ -6,7 +6,7 @@ using namespace std;
 struct Decision {
     int studentID;
     double claimedGPA;
-    double actualGPA;       // -1 if the student was not found
+    double actualGPA;   
     bool verified;
     Decision* next;
 };
@@ -15,15 +15,12 @@ static Decision* top = nullptr;
 
 bool isStackEmpty() { return top == nullptr; }
 
-// Look at the latest decision without removing it - O(1)
 Decision* peekStack() { return top; }
 
-// Add on the top - O(1)
 void push(int id, double claimedGPA, double actualGPA, bool verified) {
     top = new Decision{ id, claimedGPA, actualGPA, verified, top };
 }
 
-// Remove from the top - O(1)
 bool pop(Decision& out) {
     if (isStackEmpty()) return false;
     Decision* temp = top;

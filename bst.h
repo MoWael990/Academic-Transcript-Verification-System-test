@@ -1,10 +1,10 @@
-// Binary Search Tree: fast lookup of a student record by ID
+
 #pragma once
 #include "records.h"
 
 struct Node {
     int id;
-    Student* record;        // points to the node in the linked list
+    Student* record;       
     Node* left;
     Node* right;
 };
@@ -15,9 +15,6 @@ Node* deleteNode(Node* root, int id);
 void inorder(Node* root);
 void clearTree(Node* root);
 
-// ---------- Implementation ----------
-
-// Average O(log n), worst O(n)
 Node* insertNode(Node* root, Student* record) {
     if (root == nullptr)
         return new Node{ record->id, record, nullptr, nullptr };
@@ -28,7 +25,6 @@ Node* insertNode(Node* root, Student* record) {
     return root;
 }
 
-// Returns nullptr if the ID is not found
 Student* searchNode(Node* root, int id) {
     if (root == nullptr) return nullptr;
     if (id == root->id) return root->record;
@@ -36,7 +32,6 @@ Student* searchNode(Node* root, int id) {
     return searchNode(root->right, id);
 }
 
-// Three cases: no child, one child, two children
 Node* deleteNode(Node* root, int id) {
     if (root == nullptr) return nullptr;
 
@@ -55,7 +50,6 @@ Node* deleteNode(Node* root, int id) {
             delete root;
             return child;
         }
-        // Two children: copy the inorder successor, then delete it
         Node* successor = root->right;
         while (successor->left != nullptr)
             successor = successor->left;
@@ -66,7 +60,6 @@ Node* deleteNode(Node* root, int id) {
     return root;
 }
 
-// Prints students sorted by ID - O(n)
 void inorder(Node* root) {
     if (root == nullptr) return;
     inorder(root->left);
